@@ -1,0 +1,1314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brave It · Pitch Board</title>
+<style>
+:root{
+  --bg:#f4f1ea; --surface:#fff; --surface-2:#f8f6f1; --ink:#12211d; --muted:#5f6d67;
+  --line:#e3ded3; --primary:#0f766e; --primary-ink:#0b5a54; --primary-soft:#e3f2ef;
+  --amber:#b45309; --amber-soft:#fef3c7; --good:#15803d; --good-soft:#dcfce7;
+  --bad:#b91c1c; --bad-soft:#fee2e2;
+  --radius:16px; --shadow:0 1px 2px rgba(18,33,29,.04),0 14px 30px -20px rgba(18,33,29,.38);
+  --font:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);background-image:radial-gradient(1100px 460px at 88% -140px,#d9efea 0%,rgba(217,239,234,0) 65%);background-repeat:no-repeat;color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em}
+img{max-width:100%}
+p{margin:0}
+.muted{color:var(--muted)}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:11px 24px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#2dd4bf,#0f766e);display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;flex:none;box-shadow:0 6px 14px -6px rgba(15,118,110,.75)}
+.brand-name{font-weight:800;font-size:17px;line-height:1.2;letter-spacing:-.01em}
+.brand-sub{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topnav{display:flex;gap:2px;margin-left:auto;background:#ece8df;padding:4px;border-radius:999px}
+.topnav button{border:0;background:transparent;color:#5f6d67;padding:7px 16px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;transition:background .15s,color .15s}
+.topnav button:hover{color:var(--ink)}
+.topnav button.on{background:var(--ink);color:#fff;box-shadow:0 2px 6px rgba(18,33,29,.22)}
+.save-state{min-width:44px;text-align:right;font-size:12px;color:var(--good);font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 24px 90px}
+.btn{border:1px solid transparent;border-radius:12px;padding:9px 16px;font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s}
+.btn.primary{background:var(--primary);color:#fff;box-shadow:0 8px 18px -10px rgba(15,118,110,.85)}
+.btn.primary:hover{background:#0b5f59}
+.btn.soft{background:var(--primary-soft);color:var(--primary-ink)}
+.btn.soft:hover{background:#d2e9e4}
+.btn.ghost{background:#fff;border-color:var(--line)}
+.btn.ghost:hover{border-color:#c4beb0;background:#fdfcf9}
+.btn.danger{background:#fff;border-color:#fecaca;color:var(--bad)}
+.btn.danger:hover{background:var(--bad-soft)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:8px}
+.link-btn{background:none;border:0;padding:0;color:var(--primary);font-weight:600;cursor:pointer;font-size:14px}
+.link-btn:hover{text-decoration:underline}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:#f1eee8;color:var(--muted);white-space:nowrap}
+.chip.good{background:var(--good-soft);color:var(--good)}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip.star{background:var(--amber-soft);color:var(--amber)}
+.chip.indigo{background:var(--primary-soft);color:var(--primary-ink)}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.page-head h1{font-family:var(--serif);font-weight:700;font-size:clamp(28px,4.2vw,38px);line-height:1.08;letter-spacing:-.015em}
+.page-head .head-chips{margin-top:10px}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--primary)}
+.lede{color:var(--muted);margin-top:8px;max-width:720px;font-size:14.5px}
+.pick-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#0f2a26 0%,#16453d 55%,#0f766e 135%);color:#fff;border-radius:var(--radius);padding:22px 24px;margin-bottom:20px;box-shadow:var(--shadow)}
+.pick-banner .eyebrow{color:#7fe3d4}
+.pick-banner h2{font-family:var(--serif);font-weight:700;font-size:24px;margin:4px 0}
+.pick-banner p{color:#c8e2dc;font-size:14px;max-width:640px}
+.pick-banner .chip{background:rgba(255,255,255,.16);color:#fff}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filter-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.filter-btn.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.filter-btn .count{opacity:.6;margin-left:4px;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:16px}
+.client-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.client-card.is-chosen{border-color:#f59e0b;box-shadow:0 0 0 2px #fde68a,var(--shadow)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card-top h3{font-size:17px}
+.card-type{font-size:13px;color:var(--muted);margin-top:2px}
+.star-btn{border:1px solid var(--line);background:#fff;width:34px;height:34px;border-radius:9px;font-size:17px;line-height:1;cursor:pointer;color:#b9b2a5;flex:none}
+.star-btn.on{background:var(--amber-soft);border-color:#fcd34d;color:#d97706}
+.card-chips{display:flex;gap:6px;flex-wrap:wrap}
+.card-meta{margin:0;display:flex;flex-direction:column;gap:5px;font-size:13.5px}
+.card-meta div{display:flex;gap:8px}
+.card-meta dt{color:var(--muted);min-width:74px;flex:none}
+.card-meta dd{margin:0;overflow-wrap:anywhere}
+.due{color:var(--bad);font-weight:600}
+.card-foot{margin-top:auto;padding-top:4px}
+.empty{background:var(--surface);border:1px dashed #cfc7b8;border-radius:var(--radius);padding:44px 24px;text-align:center}
+.empty h2{font-family:var(--serif);font-weight:700;font-size:24px;margin-bottom:6px}
+.empty p{color:var(--muted);max-width:520px;margin:0 auto 18px}
+.empty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.crumbs{margin-bottom:12px}
+.client-head{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:14px}
+.client-head h1{font-family:var(--serif);font-weight:700;font-size:28px;margin:4px 0 10px;line-height:1.12}
+.head-chips{display:flex;gap:8px;flex-wrap:wrap}
+.client-head-actions{display:flex;flex-direction:column;gap:10px;align-items:flex-end;justify-content:center}
+.inline-select{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600}
+.inline-select select{width:auto;padding:7px 10px}
+.tabs{display:flex;gap:2px;overflow-x:auto;padding:5px;background:#e9e5db;border-radius:999px;margin-bottom:16px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.on{background:#fff;color:var(--primary-ink);box-shadow:0 1px 4px rgba(18,33,29,.12)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px}
+.panel h2{font-family:var(--serif);font-weight:700;font-size:21px;margin-bottom:8px}
+.panel h3{font-size:15.5px;margin-bottom:6px}
+.panel p{font-size:14.5px;color:#3f3b4e}
+.panel.intro-panel p{color:var(--muted)}
+.panel > .lede{margin-bottom:14px}
+.panel-head-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.panel-head-row h3{margin:0}
+.signs{background:#fffaf0;border-color:#f3e2bd}
+.signs .sign{padding:10px 14px;border-radius:10px;margin-bottom:10px}
+.signs .sign.good{background:var(--good-soft)}
+.signs .sign.bad{background:var(--bad-soft)}
+.signs .sign p{font-size:13.5px;margin-top:2px}
+.score-layout{display:grid;grid-template-columns:1fr 260px;gap:16px;align-items:start}
+.crit-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.crit{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.crit:last-child{border-bottom:0}
+.crit-label{font-weight:700;font-size:15px}
+.crit-help{font-size:13.5px;color:var(--muted);margin-top:2px}
+.score-btns{display:flex;gap:6px;flex:none}
+.score-btns button{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer;color:var(--muted)}
+.score-btns button.fill{background:var(--primary-soft);border-color:#a9d8d1;color:var(--primary-ink)}
+.score-btns button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.score-btns button:hover{border-color:var(--primary)}
+.score-total{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);text-align:center;position:sticky;top:78px}
+.score-total.good{background:var(--good-soft);border-color:#bbe7c8}
+.score-total.bad{background:var(--bad-soft);border-color:#fbcaca}
+.total-num{font-family:var(--serif);font-size:50px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.total-num span{font-size:16px;font-weight:600;color:var(--muted);margin-left:2px}
+.total-label{font-weight:700;margin:8px 0 6px;font-size:15px}
+.score-total p{font-size:13.5px;color:#4a4657}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.field-label{font-weight:600;font-size:14px}
+.field-hint{font-size:12.5px;color:var(--muted)}
+input[type=text],input[type=search],input[type=number],input[type=date],select,textarea{width:100%;border:1px solid #d8d2c5;border-radius:12px;padding:10px 12px;background:#fff;font-size:14.5px;transition:border-color .15s,box-shadow .15s}
+.search-input{flex:1 1 200px;max-width:300px;border-radius:999px;padding:6px 13px;font-size:13px}
+textarea{resize:vertical;min-height:80px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.18)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tpl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.tpl-note{color:var(--muted);font-size:13px;margin-top:2px}
+.tpl-text{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14.5px;background:var(--surface-2);border:1px dashed #d9d2c5;border-radius:10px;padding:14px 16px;margin:0;line-height:1.55;color:#2f2c3d}
+.value-result{background:var(--primary-soft);border-radius:10px;padding:14px 16px;font-size:15px;margin:2px 0 16px;color:#2f2c3d}
+.value-result strong{font-size:20px}
+.check-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.check-list.flat{border:1px solid var(--line);box-shadow:none}
+.check-item{display:flex;gap:12px;align-items:flex-start;padding:13px 18px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14.5px}
+.check-item:last-child{border-bottom:0}
+.check-item input{width:18px;height:18px;margin-top:1px;accent-color:var(--primary);flex:none;cursor:pointer}
+.check-item.on span{color:var(--muted);text-decoration:line-through}
+.inline-check{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.modal-backdrop{position:fixed;inset:0;background:rgba(20,17,35,.55);display:grid;place-items:center;padding:20px;z-index:50}
+.modal{background:#fff;border-radius:16px;padding:24px;width:100%;max-width:560px;max-height:92vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal h2{font-size:20px}
+.modal .sub{color:var(--muted);font-size:13.5px;margin:4px 0 16px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+.pitch-preview{background:#fffefb;border:1px solid #eadfc6;border-top:4px solid var(--primary);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.pitch-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin-bottom:8px}
+.pitch-meter{font-size:13px;color:var(--muted);margin-right:auto}
+.pitch-part{padding:12px 0;border-bottom:1px solid #f0e8d8}
+.pitch-part:last-child{border-bottom:0}
+.pitch-part h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--amber);margin-bottom:5px}
+.pitch-part p{font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere;color:#2f2c3d;margin-bottom:3px}
+.placeholder{color:#a49b8c;font-style:italic}
+.pb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.pb-grid .panel{margin-bottom:0}
+.pb-stack{display:flex;flex-direction:column;gap:16px}
+.pb-stack .panel{margin-bottom:0}
+.bullets{margin:8px 0 0;padding-left:18px;font-size:14.5px;color:#3f3b4e}
+.bullets li{margin-bottom:7px}
+.pb-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+.pb-table th,.pb-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.pb-table th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.pb-table tr:last-child td{border-bottom:0}
+.log-photo-preview{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:32px;font-size:13.5px;color:var(--muted)}
+.log-photo-preview img{max-width:min(220px,100%);max-height:160px;border-radius:10px;display:block;border:1px solid var(--line)}
+.log-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
+.log-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.log-photo-btn{border:0;padding:0;background:#f1eee8;border-radius:10px;overflow:hidden;cursor:zoom-in;display:block;width:100%}
+.log-photo-btn img{display:block;width:100%;height:170px;object-fit:cover}
+.log-task{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+.log-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
+.log-note{font-size:14px;color:#3f3b4e;white-space:pre-wrap;overflow-wrap:anywhere}
+.log-card-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.log-card-foot select{width:auto;padding:6px 10px;font-size:13px}
+.log-photo-full{display:block;max-width:100%;max-height:70vh;margin:0 auto 14px;border-radius:10px}
+input[type=file]{width:100%;font-size:14px;border:1px dashed #d9d2c5;border-radius:10px;padding:9px 12px;background:var(--surface-2)}
+.chat-panel{display:flex;flex-direction:column;gap:12px}
+.chat-log{display:flex;flex-direction:column;gap:10px;max-height:460px;overflow-y:auto;padding:4px 2px}
+.chat-msg{max-width:82%;padding:10px 14px;border-radius:14px;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.chat-msg.bot{background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.chat-msg.user{background:var(--primary);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.chat-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chat-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--primary-ink);cursor:pointer}
+.chat-chip:hover{border-color:var(--primary);background:var(--primary-soft)}
+.chat-form{display:flex;gap:8px}
+.chat-form input{flex:1;min-width:0}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#12211d;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#printArea{display:none}
+@media print{
+  body{background:#fff}
+  #app,.toast{display:none !important}
+  #printArea{display:block;padding:20px 8px}
+  .print-doc{max-width:720px;margin:0 auto;color:#1e1b2e;font-family:Georgia,"Times New Roman",serif}
+  .print-eyebrow{font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#b45309;font-weight:700}
+  .print-doc h1{font-size:30px;margin:6px 0 4px}
+  .print-sub{color:#6f6b7c;font-size:14px;font-family:var(--font);margin-bottom:20px}
+  .print-doc section{margin-bottom:14px}
+  .print-doc h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#b45309;font-family:var(--font);margin-bottom:4px}
+  .print-doc p{font-size:15px;line-height:1.5;margin:0 0 4px}
+}
+@media (pointer:coarse),(max-width:1024px){
+  /* tablets and phones: 16px fields stop iOS zoom, 44px tap targets */
+  input[type=text],input[type=search],input[type=number],input[type=date],select,textarea,input[type=file],.search-input,.inline-select select,.log-card-foot select{font-size:16px}
+  input[type=text],input[type=search],input[type=number],input[type=date],select,textarea,input[type=file],.inline-select select{min-height:44px}
+  .btn{min-height:44px;justify-content:center}
+  .btn.sm{min-height:44px}
+  .topnav button,.tab{min-height:44px}
+  .star-btn,.score-btns button{min-width:44px;min-height:44px}
+  .link-btn{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}
+  .chat-chip{display:inline-flex;align-items:center;min-height:44px}
+  .search-input,.filter-btn{min-height:40px}
+}
+@media (max-width:960px){
+  .topbar{gap:12px;padding:10px 16px}
+  .brand-sub{display:none}
+}
+@media (max-width:860px){
+  .score-layout{grid-template-columns:1fr}
+  .score-total{position:static}
+  .pb-grid{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .topbar{padding:10px 14px 8px;gap:10px;flex-wrap:wrap}
+  .topnav{width:100%;margin-left:0;gap:4px}
+  .topnav button{flex:1;min-height:44px;padding:10px 6px;font-size:13.5px;white-space:nowrap}
+  .save-state{display:none}
+  .wrap{padding:18px 14px 70px}
+  .page-head h1{font-size:24px}
+  .page-head > .btn,.pick-banner .btn{width:100%;justify-content:center}
+  .pick-banner{padding:16px}
+  .client-head{padding:16px}
+  .panel{padding:16px}
+  .pitch-preview{padding:16px 14px}
+  .grid2{grid-template-columns:1fr}
+  .crit{flex-direction:column;align-items:flex-start;gap:10px}
+  .crit-list .crit{padding:14px 16px}
+  .client-head-actions{align-items:flex-start}
+  .score-btns button{width:44px;height:44px}
+  .star-btn{width:44px;height:44px}
+  .tpl-head{flex-direction:column;align-items:stretch}
+  .tpl-head .btn{justify-content:center}
+  /* 16px stops iPhone Safari from zooming in on tap */
+  input[type=text],input[type=search],input[type=number],input[type=date],select,textarea,input[type=file],.search-input,.inline-select select,.log-card-foot select{font-size:16px}
+  input[type=text],input[type=search],input[type=number],input[type=date],select,textarea,input[type=file]{min-height:44px}
+  .search-input{max-width:none;flex:1 1 100%;min-height:40px;padding:8px 14px}
+  .filter-btn{min-height:40px;padding:8px 14px;font-size:14px}
+  .inline-select select,.log-card-foot select{min-height:44px;padding:9px 10px}
+  /* bigger touch targets */
+  .btn{min-height:44px;justify-content:center}
+  .btn.sm{min-height:44px;padding:9px 14px;font-size:14px}
+  .link-btn{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}
+  .tab{padding:11px 14px;font-size:14px}
+  .chat-msg{max-width:92%}
+  .chat-log{max-height:58vh}
+  .chat-chip{display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;font-size:14px}
+  .chat-form{gap:8px}
+  .log-photo-preview{margin-bottom:16px}
+  .log-photo-preview img{max-height:200px}
+  .log-photo-btn img{height:190px}
+  .modal-backdrop{padding:12px}
+  .modal{padding:16px;max-height:94vh}
+  .modal-actions .btn{flex:1}
+  .toast{max-width:calc(100vw - 28px);text-align:center;border-radius:16px}
+  .pb-table{font-size:13px}
+  .pb-table th,.pb-table td{padding:7px 6px}
+  .pb-table th:first-child,.pb-table td:first-child{padding-left:0}
+}
+@media (max-width:380px){
+  .wrap{padding:14px 10px 70px}
+  .panel{padding:14px 12px}
+  .topnav button{font-size:12.5px;padding:10px 4px}
+  .chat-msg{max-width:96%}
+  .chip{font-size:12px;padding:3px 8px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="printArea"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<script>
+/* ---------- constants ---------- */
+const STORE_KEY = 'braveit-pitchboard-v1';
+const STATUSES = ['Lead','Contacted','Talk booked','Talked','Demo built','Demo shown','Won','Dropped'];
+const TYPES = ['Café / restaurant','Local shop','Bakery','Gym / salon','Service business','Online seller (Instagram / WhatsApp)','New or struggling shop','Tutor / coaching','Other'];
+const CRITERIA = [
+  { key:'problem', label:'Real problem', help:'They lose money, time or customers every week in a way you can fix.' },
+  { key:'fast', label:'Wins fast', help:'They will see the result in days, not months.' },
+  { key:'reach', label:'Easy to reach', help:'You know the owner, or can walk in, or can message them.' },
+  { key:'talk', label:'Will talk', help:'They will give you 20 minutes and real details.' },
+  { key:'small', label:'Small enough', help:'The owner decides alone, no long approvals.' }
+];
+const TALK_QUESTIONS = [
+  'How do customers usually find you and order from you today?',
+  'What happens when a customer messages you with a question?',
+  'What takes most of your time every day, or which task do you hate most?',
+  'Which job do you want more of? More customers, repeat customers, higher prices, or saving time?',
+  'How much money or time does that problem cost you in a month?',
+  'If this problem was fixed, what would change for you?',
+  'Can I build a small demo for you and show you in 2 days?'
+];
+const CHECKLIST = [
+  'Picked one client who scored 15 or more',
+  'Researched their business for 15 minutes',
+  'Sent a short, personal message or walked in',
+  'Got 15 minutes of talk and wrote their exact words',
+  'Chose one problem that makes or saves money',
+  'Built a working mobile demo with their real details',
+  'Showed a number for the value',
+  'Got client feedback, a quote and a next step',
+  'Told the client-story first in the final pitch'
+];
+const DEMO_CHECKS = [
+  'Starts with their name and their problem, in their exact words',
+  'Shows the solution on a phone screen',
+  'Uses their real photos, menu and prices',
+  'Uses a real example: you as a customer asking for a price, then the reply and the booking',
+  'Shows one number: time saved, orders taken or money made',
+  'Says how we got the number',
+  'Ends with an easy next step: "Should I set it up with your real prices?"',
+  'Opens in under 3 seconds',
+  'Tested on a phone screen',
+  'Uses their logo, name and colours',
+  'Needs no login — demo mode is on',
+  'Spelling is correct on the page and in messages',
+  'Has a simple chat or WhatsApp feel that works with one thumb'
+];
+const TABS = [
+  ['score','Score'], ['research','Research'], ['outreach','First message'], ['talk','Talk notes'],
+  ['problem','Problem & value'], ['demo','Demo'], ['proof','Proof & follow-up'], ['checklist','Checklist'], ['pitch','Pitch']
+];
+const LOG_STATUSES = ['Planned','In progress','Done','Blocked'];
+const GUIDE_CHIPS = [
+  'What should I do next?',
+  'How do I find a client?',
+  'How do I score a client?',
+  'What do I say first?',
+  'How do I estimate value?',
+  'How do I build the demo?',
+  'How do I follow up?',
+  'What do judges want?'
+];
+const GUIDE_KB = [
+  { keys:['follow up','follow-up','follow','quote','feedback','proof','thank','after 2 days','after two days','2 days','next message'], text:'Follow up the same day and keep the client:\n- Send the demo link on WhatsApp the same day.\n- After 2 days, send: "Hi, did you get a chance to try it? I can make any change you want."\n- Thank them in writing.\n- Ask for a short quote about the value.\n- Ask for one number they can share, like hours saved or orders a week.\n\nEnter the quote, the number and the next follow-up date in the Proof & follow-up tab.' },
+  { keys:['score','scoring','rate','rating','15','25','risky','criteria','pick a client','pick the client','highest score','how to pick'], text:'Score each client on 5 points, from 1 to 5:\n- Real problem: they lose money, time or customers every week.\n- Wins fast: they see the result in days, not months.\n- Easy to reach: you know them, can walk in, or can message them.\n- Will talk: they give you 20 minutes and real details.\n- Small enough: the owner decides alone.\n\nAdd the 5 scores. Under 15 out of 25 is risky. 20 or more is a strong pick. Pick the client with the highest score and go deep on that one.\n\nOpen a client and use the Score tab.' },
+  { keys:['first message','what to say','say first','message','whatsapp','dm','email','outreach','walk in','walk-in','contact the client','text the client'], text:'Keep the first message short: 3 to 5 lines, or about 30 seconds of speech.\n1. Say who you are.\n2. Say where you saw their shop and one real detail.\n3. Say what you want to build for them, in one line.\n4. Ask for 15 minutes, not for money.\n\nMention the hackathon openly. People like to help students.\n\nOpen the client, go to "First message", and copy the WhatsApp, email or walk-in text. Change it to fit the shop before you send it.' },
+  { keys:['find a client','find client','find clients','get a client','get clients','need a client','need clients','find shops','find customers','where to find','where do i find','shop','lead','leads'], text:'Go where you can walk in today:\n- Your own street and neighbourhood. Walk into shops. This is the fastest path.\n- Friends and family who own a business.\n- Instagram: search local tags like #hyderabadcafe or #hyderabadcakes. Look for active pages with no website link.\n- Google Maps: small shops with good reviews and no website.\n\nPick a shop where the owner decides alone. Avoid big companies, and shops that already have a working website.\n\nAdd the shop in Clients, then score it.' },
+  { keys:['talk','ask','question','questions','conversation','interview','call','meeting','listen'], text:'Ask these 7 questions and write their exact words:\n1. How do customers find you and order today?\n2. What happens when a customer messages you?\n3. What takes most of your time, or which task do you hate?\n4. Which job do you want more of?\n5. How much time or money does that problem cost you in a month?\n6. If it was fixed, what would change for you?\n7. Can I build a small demo and show you in 2 days?\n\nA good sign: the client says yes to a free demo and shares real details. A bad sign: "send me an idea". Ask for one 10-minute call. If it is still no, move on.\n\nWrite the answers in the Talk notes tab.' },
+  { keys:['value','money','rupees','cost','estimate','hours saved','price','pricing','problem','worth','how much'], text:'Pick one problem that makes money or saves time. Then show the value in rupees:\n- Hours saved per week x 4.3 weeks x their cost per hour\n- Plus extra orders per month x average order value\n\nExample: 2 hours a week x 4.3 x Rs 150 = Rs 1,290. Plus 20 orders x Rs 450 = Rs 9,000. Total: about Rs 10,290 a month.\n\nUse numbers the owner gave you. Write how you got the number in "How we got the number". Judges care that the number is real, not big.\n\nEnter it in the Problem & value tab and it shows the value for you.' },
+  { keys:['demo','build','prototype','website','app','show the client','deliver'], text:'Build a small demo that runs on a phone:\n- Start with the client name and their problem, in their exact words.\n- Use their real photos, menu and prices.\n- Show one real example, from question to reply to order.\n- Show one number: time saved, orders taken or money made.\n- End with an easy next step: "Should I set it up with your real prices?"\n\nDo not show code. No login needed. It should open in under 3 seconds. Test it on a phone.\n\nUse the Demo tab checklist to tick each point.' },
+  { keys:['pitch','judge','judges','present','presentation','final','win','slide','story','rehearse','judging'], text:'Tell the pitch in 6 parts, in this order:\n1. The client: who they are, what they sell, how you found them.\n2. The problem: in the client own words, with the cost in time or money.\n3. The solution: a live demo on a phone in under a minute.\n4. The proof: a client quote, feedback or one number.\n5. The business: how the client pays, and how it grows to other shops.\n6. The next step: what you build next and what you need.\n\nJudges care about value, not technology. Always say how you found and worked with a real client.\n\nThe Pitch tab fills parts 1 to 4 for you. Use the word meter to keep it short, and Print / Save as PDF to keep a copy.' },
+  { keys:['daily log','photo','picture','upload','location','place','visited','log','task','log status'], text:'Open "Daily log" in the top bar. For each day add:\n- The date and the task for that day.\n- The place you visited.\n- A photo of the task or the shop.\n- The status: Planned, In progress, Done or Blocked.\n\nPhotos are made smaller before they are saved in this browser. They do not leave your computer.\n\nUse Export JSON in Playbook to share your logs with your team. If the browser storage gets full, delete an old log or photo.' },
+  { keys:['export','import','share','backup','csv','save','storage','reset','team','delete data'], text:'Your data stays in this browser only. To share it:\n- Playbook → Export JSON: saves all clients, logs and team details in one file.\n- Playbook → Import JSON: loads a file from your team. It replaces your current data.\n- Playbook → Export CSV: saves the client list for a spreadsheet.\n- Reset all data: deletes everything in this browser.\n\nExport a backup before you reset.' },
+  { keys:['said no','not interested','refuse','reject','busy','ghost','no reply','not replying','ignore','delay','postpone','bad sign'], text:'If the client says no or stops replying:\n- Ask for one 10-minute call instead.\n- If it is still no, move on. Do not chase.\n- One shop saying no is normal. There are many shops on your street.\n- Keep the client in your board as "Dropped" so you do not visit again by mistake.\n\nDo not wait on one client. Keep 2 or 3 good options alive until one says yes to a demo.' },
+  { keys:['schedule','timetable','days left','deadline','how much time','how many days','agenda','plan my day','time plan','first day'], text:'You do not need much time. Work in this order:\n1. Find and score clients. Pick one with 15 or more.\n2. Send the first message or walk in today.\n3. Talk for 15 minutes and write their exact words.\n4. Build a small demo with their real details.\n5. Show the demo, get a quote and one number.\n6. Fill the 6 pitch parts and practise out loud.\n\nDo one step each day and add it to your Daily log. Ask me "What should I do next?" and I will check your board.' },
+  { keys:['who are you','what can you do','help','chatbot','bot','guide','how do you work'], text:'I am your Pitch Board guide. I answer from the hackathon playbook and from your board.\n\nAsk me about:\n- Finding and scoring a client\n- The first message and the talk\n- Value in rupees\n- Building the demo\n- Follow-up and the judges pitch\n- Your daily log and photos\n\nTap a question below or type your own.' }
+];
+
+/* ---------- helpers ---------- */
+const $ = (sel, root=document) => root.querySelector(sel);
+const esc = (s='') => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const uid = () => 'c' + Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-3);
+function dateStr(d){
+  const x = new Date(d);
+  return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2,'0') + '-' + String(x.getDate()).padStart(2,'0');
+}
+const todayStr = () => dateStr(Date.now());
+const lc = s => s ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+const trimDot = s => String(s || '').trim().replace(/\.+$/,'');
+const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const fmtNum = n => String(Number((Number(n)||0).toFixed(1)));
+function setPath(obj, path, value){
+  const keys = path.split('.');
+  let cur = obj;
+  for (let i=0;i<keys.length-1;i++){
+    const k = keys[i];
+    if (cur[k] == null) cur[k] = /^\d+$/.test(keys[i+1]) ? [] : {};
+    cur = cur[k];
+  }
+  cur[keys[keys.length-1]] = value;
+}
+
+/* ---------- data ---------- */
+function blankClient(over={}){
+  return Object.assign({
+    id: uid(), name:'', type: TYPES[0], found:'', contact:'', owner:'', status:'Lead',
+    chosen:false, createdAt: Date.now(),
+    scores:{problem:0, fast:0, reach:0, talk:0, small:0},
+    research:{sells:'', orders:'', missing:'', said:'', detail:''},
+    talk:{q:TALK_QUESTIONS.map(() => ''), badSign:false},
+    problem:{title:'', solution:'', why:'', hours:0, rate:0, orders:0, orderValue:0, how:''},
+    demo:{link:'', checks:{}},
+    proof:{quote:'', number:'', sentLink:false, sent2Day:false, askedQuote:false, followUp:''},
+    pitch:{business:'', nextStep:'', needs:''},
+    checklist:{}
+  }, over);
+}
+function defaultState(){
+  return { team:{ name:'Sriram', city:'Hyderabad', team:'Brave It team' }, clients: [], logs: [], chat: [] };
+}
+const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const clampScore = v => Math.min(5, Math.max(0, Math.round(Number(v) || 0)));
+function normalizeClient(input){
+  const b = blankClient();
+  const c = isObj(input) ? input : {};
+  const oldQ = isObj(c.talk) && Array.isArray(c.talk.q) ? c.talk.q : [];
+  const q = b.talk.q.map((_,i) => String(oldQ[i] || ''));
+  const scores = Object.assign({}, b.scores);
+  if (isObj(c.scores)) CRITERIA.forEach(k => { if (c.scores[k.key] != null) scores[k.key] = clampScore(c.scores[k.key]); });
+  return Object.assign(b, c, {
+    id: (typeof c.id === 'string' && /^[\w-]+$/.test(c.id)) ? c.id : b.id,
+    name: typeof c.name === 'string' ? c.name : '',
+    type: typeof c.type === 'string' && c.type ? c.type : TYPES[0],
+    status: STATUSES.includes(c.status) ? c.status : 'Lead',
+    chosen: c.chosen === true,
+    scores,
+    research: Object.assign({}, b.research, isObj(c.research) ? c.research : {}),
+    talk: Object.assign({}, b.talk, isObj(c.talk) ? c.talk : {}, { q }),
+    problem: Object.assign({}, b.problem, isObj(c.problem) ? c.problem : {}),
+    demo: Object.assign({}, b.demo, isObj(c.demo) ? c.demo : {}, { checks: isObj(c.demo) && isObj(c.demo.checks) ? c.demo.checks : {} }),
+    proof: Object.assign({}, b.proof, isObj(c.proof) ? c.proof : {}),
+    pitch: Object.assign({}, b.pitch, isObj(c.pitch) ? c.pitch : {}),
+    checklist: isObj(c.checklist) ? c.checklist : {}
+  });
+}
+function normalizeLog(input){
+  const l = isObj(input) ? input : {};
+  return {
+    id: (typeof l.id === 'string' && /^[\w-]+$/.test(l.id)) ? l.id : uid(),
+    date: (typeof l.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(l.date)) ? l.date : todayStr(),
+    task: typeof l.task === 'string' ? l.task.slice(0, 300) : '',
+    location: typeof l.location === 'string' ? l.location.slice(0, 200) : '',
+    status: LOG_STATUSES.includes(l.status) ? l.status : 'Planned',
+    note: typeof l.note === 'string' ? l.note.slice(0, 2000) : '',
+    photo: (typeof l.photo === 'string' && /^data:image\/(png|jpe?g|webp|gif);base64,/.test(l.photo) && l.photo.length < 1500000) ? l.photo : '',
+    createdAt: Number(l.createdAt) || Date.now()
+  };
+}
+function stateFromData(s){
+  const data = isObj(s) ? s : {};
+  const clients = Array.isArray(data.clients) ? data.clients.map(normalizeClient) : [];
+  let picked = false;
+  clients.forEach(c => { if (c.chosen){ if (picked) c.chosen = false; picked = true; } });
+  const team = defaultState().team;
+  if (isObj(data.team)) ['name','city','team'].forEach(k => { if (typeof data.team[k] === 'string') team[k] = data.team[k]; });
+  const logs = Array.isArray(data.logs) ? data.logs.filter(isObj).map(normalizeLog).filter(l => l.task) : [];
+  const chat = (Array.isArray(data.chat) ? data.chat : []).filter(isObj).slice(-40).map(m => ({
+    from: m.from === 'user' ? 'user' : 'bot',
+    text: String(m.text || '').slice(0, 2000),
+    at: Number(m.at) || Date.now()
+  }));
+  return { team, clients, logs, chat };
+}
+function loadState(){
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    return raw ? stateFromData(JSON.parse(raw)) : defaultState();
+  } catch(e){ return defaultState(); }
+}
+let state = loadState();
+let ui = { view:{ type:'clients' }, tab:'score', filter:'All', search:'', addOpen:false, logPhoto:'', logPhotoBusy:false, logPhotoSeq:0, photoView:'' };
+let saveTimer, toastTimer;
+function save(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+  catch(e){ toast('Browser storage is full. Delete an old log or photo, or export a backup.'); return false; }
+  const el = document.getElementById('saveState');
+  if (el){ el.textContent = 'Saved'; clearTimeout(saveTimer); saveTimer = setTimeout(() => { el.textContent = ''; }, 1500); }
+  return true;
+}
+function toast(msg){
+  const t = $('#toast'); if (!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
+}
+function currentClient(){ return ui.view.type === 'client' ? state.clients.find(c => c.id === ui.view.id) : null; }
+function scoreInfo(c){
+  const vals = CRITERIA.map(k => clampScore(c.scores[k.key]));
+  const rated = vals.filter(v => v > 0).length;
+  const total = vals.reduce((a,b) => a + b, 0);
+  if (rated < 5) return { complete:false, rated, total };
+  const label = total >= 20 ? 'Strong pick' : total >= 15 ? 'Good pick' : 'Risky — below 15/25';
+  return { complete:true, rated, total, label, cls: total >= 15 ? 'good' : 'bad' };
+}
+const WEEKS_PER_MONTH = 4.3; // 52 weeks / 12 months
+function valueInfo(c){
+  const p = c.problem;
+  const hours = Number(p.hours) || 0, rate = Number(p.rate) || 0, orders = Number(p.orders) || 0, avg = Number(p.orderValue) || 0;
+  return { hours, money: hours * WEEKS_PER_MONTH * rate + orders * avg };
+}
+function valueHtml(v){
+  if (!(v.money > 0) && !(v.hours > 0)) return '<span class="muted">Add hours saved or extra orders to see the value in rupees.</span>';
+  const bits = [];
+  if (v.money > 0) bits.push('≈ <strong>' + inr(v.money) + '</strong> a month');
+  if (v.hours > 0) bits.push(fmtNum(v.hours) + ' hours a week saved');
+  return bits.join(' <span class="muted">·</span> ');
+}
+function checklistDone(c){ return CHECKLIST.filter((_,i) => c.checklist[i]).length; }
+/* ---------- first-message templates ---------- */
+function templates(c, tp){
+  const name = tp.name || '[Your name]';
+  const city = tp.city || '[your city]';
+  const shop = c.name || '[shop name]';
+  const found = c.found || 'Google Maps';
+  const problem = trimDot(c.research.missing || 'customers message you on Instagram for your menu and prices, and you answer each one by hand');
+  const solution = trimDot(c.problem.solution || 'lets customers see your menu and order or book from their phone');
+  const greet = c.contact || 'there';
+  const dm = 'Hi, this is ' + name + '. I am a student in ' + city + ' working on a project for a local business. I saw your shop on ' + found + ' and noticed ' + lc(problem) + '. I want to build a small free demo for you that ' + lc(solution) + '. It takes 15 minutes to talk and costs nothing. Can I call you today around 5 PM or tomorrow morning?';
+  const email = 'Subject: Small free website demo for ' + shop + '\n\nHi ' + greet + ',\n\nI am ' + name + ', a student in ' + city + '. I saw ' + shop + ' on ' + found + '. I noticed ' + lc(problem) + '.\n\nI am building a small AI tool that fixes this. It costs nothing to try. Can we talk for 15 minutes this week? I can come to your shop, or call you.\n\nThank you.\n' + name;
+  const walkin = 'Hi, my name is ' + name + '. I am a student. I am making a free website demo for a local shop. I saw your shop from the road. Can I ask you two quick questions about how customers find you?';
+  return { dm, email, walkin };
+}
+function templateText(key, c){ const t = templates(c, state.team); return key === 'dm' ? t.dm : key === 'email' ? t.email : t.walkin; }
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; } catch(e){}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch(e){ return false; }
+}
+
+/* ---------- judges pitch ---------- */
+function pitchParts(c, tp){
+  const city = tp.city || '[your city]';
+  const v = valueInfo(c);
+  const words = c.talk.q[2] || c.talk.q[1] || c.talk.q[0];
+  const problemLines = [];
+  problemLines.push(c.problem.title || '[one problem in one line]');
+  if (words) problemLines.push('In their words: "' + words + '"');
+  if (c.talk.q[4]) problemLines.push('Cost to them, in their words: "' + c.talk.q[4] + '"');
+  if (v.money > 0) problemLines.push('Estimated cost to them: about ' + inr(v.money) + ' a month' + (v.hours > 0 ? ' and ' + fmtNum(v.hours) + ' hours a week' : '') + '.');
+  const part1 = [
+    (c.name || '[client name]') + ' is a ' + String(c.type || 'local business').toLowerCase() + ' in ' + city + '. We found them via ' + (c.found || '[where we found them]') + '.',
+    c.research.sells ? 'They sell: ' + c.research.sells : '',
+    c.research.detail ? 'One detail that showed we did our homework: ' + c.research.detail : ''
+  ].filter(Boolean).join('\n');
+  const part2 = problemLines.join('\n');
+  const part3 = [c.problem.solution || '[what we built, in one line]', c.demo.link ? 'Live demo: ' + c.demo.link : ''].filter(Boolean).join('\n');
+  const part4 = [
+    c.proof.quote ? 'Client quote: "' + c.proof.quote + '"' : '[client quote — not asked yet]',
+    c.proof.number ? 'One number: ' + c.proof.number : '[one number the client shared]'
+  ].join('\n');
+  const part5 = c.pitch.business || '[how the client pays for it, and how it grows to other shops]';
+  const part6 = [c.pitch.nextStep || '[what we build next]', c.pitch.needs ? 'What we need: ' + c.pitch.needs : ''].filter(Boolean).join('\n');
+  return [
+    { title:'1 · The client', body:part1 },
+    { title:'2 · The problem', body:part2 },
+    { title:'3 · The solution', body:part3 },
+    { title:'4 · The proof', body:part4 },
+    { title:'5 · The business', body:part5 },
+    { title:'6 · The next step', body:part6 }
+  ];
+}
+function pitchStoryHtml(c){
+  return pitchParts(c, state.team).map(p => {
+    const lines = p.body.split('\n').map(l => '<p class="' + (/^\[.*\]$/.test(l) ? 'placeholder' : '') + '">' + esc(l) + '</p>').join('');
+    return '<div class="pitch-part"><h3>' + esc(p.title) + '</h3>' + lines + '</div>';
+  }).join('');
+}
+function pitchText(c){
+  return pitchParts(c, state.team).map(p => p.title.toUpperCase() + '\n' + p.body).join('\n\n');
+}
+function pitchMeter(c){
+  const words = pitchText(c).split(/\s+/).filter(Boolean).length;
+  const secs = Math.round(words / 130 * 60);
+  const time = secs < 60 ? secs + ' sec' : Math.max(1, Math.round(secs / 60)) + ' min';
+  return 'About ' + words + ' words · about ' + time + ' to say';
+}
+function refreshLive(){
+  const c = currentClient();
+  if (!c) return;
+  const v = valueInfo(c);
+  document.querySelectorAll('[data-live="value"]').forEach(el => { el.innerHTML = valueHtml(v); });
+  const pv = document.getElementById('pitchStory');
+  if (pv) pv.innerHTML = pitchStoryHtml(c);
+  const pm = document.getElementById('pitchMeter');
+  if (pm) pm.textContent = pitchMeter(c);
+}
+
+/* ---------- small html helpers ---------- */
+function ta(label, path, value, ph='', hint=''){
+  return '<label class="field"><span class="field-label">' + esc(label) + '</span>' +
+    (hint ? '<span class="field-hint">' + esc(hint) + '</span>' : '') +
+    '<textarea data-path="' + path + '" placeholder="' + esc(ph) + '">' + esc(value || '') + '</textarea></label>';
+}
+function inp(label, path, value, ph='', opts={}){
+  const attrs = ['type="' + (opts.type || 'text') + '"', opts.num ? 'data-num="1"' : '', opts.attrs || ''].join(' ');
+  return '<label class="field"><span class="field-label">' + esc(label) + '</span>' +
+    (opts.hint ? '<span class="field-hint">' + esc(opts.hint) + '</span>' : '') +
+    '<input ' + attrs + ' data-path="' + path + '" value="' + esc(value) + '" placeholder="' + esc(ph) + '"></label>';
+}
+function scoreChip(c){
+  const s = scoreInfo(c);
+  if (!s.complete) return '<span class="chip">Not scored' + (s.rated ? ' · ' + s.rated + '/5 rated' : '') + '</span>';
+  return '<span class="chip ' + s.cls + '">' + s.total + '/25 · ' + esc(s.label) + '</span>';
+}
+function statusChip(c){ return '<span class="chip indigo">' + esc(c.status) + '</span>'; }
+function options(list, val){ return list.map(o => '<option' + (o === val ? ' selected' : '') + '>' + esc(o) + '</option>').join(''); }
+function templateCard(title, text, key, note){
+  return '<div class="panel"><div class="tpl-head"><div><h3>' + esc(title) + '</h3>' + (note ? '<p class="tpl-note">' + esc(note) + '</p>' : '') + '</div>' +
+    '<button type="button" class="btn soft sm" data-act="copy" data-tpl="' + key + '">Copy text</button></div>' +
+    '<pre class="tpl-text">' + esc(text) + '</pre></div>';
+}
+/* ---------- views ---------- */
+function topbar(){
+  const inClients = ui.view.type === 'clients' || ui.view.type === 'client';
+  return '<header class="topbar"><div class="brand"><span class="brand-mark">BI</span><div>' +
+    '<div class="brand-name">Pitch Board</div><div class="brand-sub">Brave It Hackathon · client targeting &amp; pitching</div></div></div>' +
+    '<nav class="topnav" aria-label="Main">' +
+    '<button type="button" class="' + (inClients ? 'on' : '') + '" data-act="nav" data-view="clients">Clients</button>' +
+    '<button type="button" class="' + (ui.view.type === 'logs' ? 'on' : '') + '" data-act="nav" data-view="logs">Daily log</button>' +
+    '<button type="button" class="' + (ui.view.type === 'guide' ? 'on' : '') + '" data-act="nav" data-view="guide">Guide</button>' +
+    '<button type="button" class="' + (ui.view.type === 'playbook' ? 'on' : '') + '" data-act="nav" data-view="playbook">Playbook</button>' +
+    '</nav><span id="saveState" class="save-state"></span></header>';
+}
+function boardListHtml(clients){
+  const rank = c => { const s = scoreInfo(c); return s.complete ? s.total : -1; };
+  let list = clients.slice().sort((a,b) => rank(b) - rank(a) || String(a.name).localeCompare(String(b.name)));
+  if (ui.filter !== 'All') list = list.filter(c => c.status === ui.filter);
+  const q = ui.search.trim().toLowerCase();
+  if (q) list = list.filter(c => [c.name, c.type, c.contact, c.owner, c.found, c.problem.title, c.problem.solution].join(' ').toLowerCase().includes(q));
+  let html = '<div class="cards">';
+  list.forEach(c => {
+    const due = c.proof.followUp && c.proof.followUp <= todayStr() && c.status !== 'Won' && c.status !== 'Dropped';
+    html += '<article class="client-card' + (c.chosen ? ' is-chosen' : '') + '">' +
+      '<div class="card-top"><div><h3>' + esc(c.name || 'Unnamed client') + '</h3><div class="card-type">' + esc(c.type) + '</div></div>' +
+      '<button type="button" class="star-btn' + (c.chosen ? ' on' : '') + '" data-act="pick" data-id="' + c.id + '" title="' + (c.chosen ? 'Our pick' : 'Pick this client') + '" aria-label="' + (c.chosen ? 'Our pick' : 'Pick this client') + '">' + (c.chosen ? '★' : '☆') + '</button></div>' +
+      '<div class="card-chips">' + scoreChip(c) + statusChip(c) + '</div>' +
+      '<dl class="card-meta">' +
+      (c.found ? '<div><dt>Found via</dt><dd>' + esc(c.found) + '</dd></div>' : '') +
+      (c.contact ? '<div><dt>Contact</dt><dd>' + esc(c.contact) + '</dd></div>' : '') +
+      (c.owner ? '<div><dt>Our team</dt><dd>' + esc(c.owner) + '</dd></div>' : '') +
+      (c.proof.followUp ? '<div><dt>Follow up</dt><dd class="' + (due ? 'due' : '') + '">' + esc(c.proof.followUp) + (due ? ' · due now' : '') + '</dd></div>' : '') +
+      '</dl>' +
+      '<div class="card-foot"><button type="button" class="btn primary sm" data-act="open" data-id="' + c.id + '">Open workspace →</button></div></article>';
+  });
+  if (!list.length) html += '<p class="muted">' + (q ? 'No clients match “' + esc(ui.search.trim()) + '”.' : 'No clients with status “' + esc(ui.filter) + '”.') + '</p>';
+  return html + '</div>';
+}
+function pipelineView(){
+  const clients = state.clients;
+  const chosen = clients.find(c => c.chosen);
+  const counts = {}; STATUSES.forEach(s => counts[s] = clients.filter(c => c.status === s).length);
+  const goodCount = clients.filter(c => { const s = scoreInfo(c); return s.complete && s.total >= 15; }).length;
+
+  let html = '<div class="wrap">';
+  html += '<div class="page-head"><div><div class="eyebrow">Client board</div><h1>Pick one good client. Go deep.</h1>' +
+    '<p class="lede">Score each client from 1 to 5 on five points. Pick the client with the highest score. Anything under 15 out of 25 is risky. Saved in this browser only — use Playbook → Export to share with your team.</p>' +
+    (clients.length ? '<div class="head-chips"><span class="chip">' + clients.length + ' client' + (clients.length === 1 ? '' : 's') + '</span><span class="chip good">' + goodCount + ' scored 15+</span></div>' : '') +
+    '</div><button type="button" class="btn primary" data-act="add-open">+ Add client</button></div>';
+
+  if (chosen){
+    html += '<div class="pick-banner"><div><div class="eyebrow">★ Our pick</div><h2>' + esc(chosen.name || 'Unnamed client') + '</h2>' +
+      '<p>' + esc(chosen.type) + ' · checklist ' + checklistDone(chosen) + '/' + CHECKLIST.length + ' done' + (chosen.problem.title ? ' · ' + esc(chosen.problem.title) : '') + '</p></div>' +
+      '<button type="button" class="btn primary" data-act="open" data-id="' + chosen.id + '">Open workspace →</button></div>';
+  }
+
+  if (!clients.length){
+    html += '<div class="empty"><h2>No clients on the board yet</h2><p>Add the shops your team found — on your street, on Google Maps, or on Instagram. Rate each one, compare the scores, then pick one and go deep.</p>' +
+      '<div class="empty-actions"><button type="button" class="btn primary" data-act="add-open">+ Add your first client</button>' +
+      '<button type="button" class="btn ghost" data-act="sample">Load a filled sample client</button></div></div>';
+  } else {
+    html += '<div class="filters">' +
+      '<input type="search" class="search-input" id="boardSearch" placeholder="Search name, contact, type…" aria-label="Search clients" value="' + esc(ui.search) + '">';
+    html += '<button type="button" class="filter-btn ' + (ui.filter === 'All' ? 'on' : '') + '" data-act="filter" data-status="All">All<span class="count">' + clients.length + '</span></button>';
+    STATUSES.forEach(s => { if (counts[s] || ui.filter === s) html += '<button type="button" class="filter-btn ' + (ui.filter === s ? 'on' : '') + '" data-act="filter" data-status="' + esc(s) + '">' + esc(s) + '<span class="count">' + counts[s] + '</span></button>'; });
+    html += '</div><div id="boardList">' + boardListHtml(clients) + '</div>';
+  }
+  html += '</div>';
+  if (ui.addOpen) html += addModal();
+  return html;
+}
+function addModal(){
+  return '<div class="modal-backdrop"><form class="modal" id="addForm" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="addTitle">' +
+    '<h2 id="addTitle">Add a client</h2><p class="sub">Add the basics now. Research and scores come next.</p>' +
+    '<label class="field"><span class="field-label">Business name *</span><input type="text" name="name" required placeholder="e.g. Chai & Cake Café"></label>' +
+    '<div class="grid2"><label class="field"><span class="field-label">Type</span><select name="type">' + options(TYPES, TYPES[0]) + '</select></label>' +
+    '<label class="field"><span class="field-label">Status</span><select name="status">' + options(STATUSES, 'Lead') + '</select></label></div>' +
+    '<div class="grid2"><label class="field"><span class="field-label">Where we found them</span><input type="text" name="found" placeholder="Google Maps, Instagram, walk-in..."></label>' +
+    '<label class="field"><span class="field-label">Owner name or contact</span><input type="text" name="contact" placeholder="Name, phone or @handle"></label></div>' +
+    '<label class="field"><span class="field-label">Our team member</span><input type="text" name="owner" placeholder="Who owns this lead"></label>' +
+    '<div class="modal-actions"><button type="button" class="btn ghost" data-act="add-close">Cancel</button><button type="submit" class="btn primary">Add client</button></div></form></div>';
+}
+
+/* ---------- client workspace ---------- */
+function clientView(){
+  const c = currentClient();
+  if (!c){ ui.view = { type:'clients' }; return pipelineView(); }
+  const tab = TABS.some(t => t[0] === ui.tab) ? ui.tab : 'score';
+  const done = checklistDone(c);
+  let html = '<div class="wrap"><div class="crumbs"><button type="button" class="link-btn" data-act="nav" data-view="clients">← All clients</button></div>';
+  html += '<section class="client-head"><div><div class="eyebrow">' + esc(c.type) + '</div><h1>' + esc(c.name || 'Unnamed client') + '</h1>' +
+    '<div class="head-chips">' + scoreChip(c) + (c.chosen ? '<span class="chip star">★ Our pick</span>' : '') + '<span class="chip">Checklist ' + done + '/' + CHECKLIST.length + '</span>' + statusChip(c) + '</div></div>' +
+    '<div class="client-head-actions"><label class="inline-select"><span>Status</span><select data-path="status">' + options(STATUSES, c.status) + '</select></label>' +
+    '<button type="button" class="btn ' + (c.chosen ? 'soft' : 'primary') + '" data-act="pick" data-id="' + c.id + '">' + (c.chosen ? '★ Our pick — click to remove' : 'Pick this client') + '</button>' +
+    '<button type="button" class="btn danger sm" data-act="delete" data-id="' + c.id + '">Delete client</button></div></section>';
+  html += '<nav class="tabs" aria-label="Client sections">' + TABS.map(t => '<button type="button" class="tab' + (t[0] === tab ? ' on' : '') + '" data-act="tab" data-tab="' + t[0] + '">' + esc(t[1]) + '</button>').join('') + '</nav>';
+  const renderers = { score:tabScore, research:tabResearch, outreach:tabOutreach, talk:tabTalk, problem:tabProblem, demo:tabDemo, proof:tabProof, checklist:tabChecklist, pitch:tabPitch };
+  html += renderers[tab](c) + '</div>';
+  return html;
+}
+function tabScore(c){
+  const info = scoreInfo(c);
+  return '<div class="panel intro-panel"><h2>Score this client</h2><p>Score each point from 1 to 5. Add the scores. Pick the client with the highest score. <strong>Anything under 15 out of 25 is risky.</strong></p></div>' +
+    '<div class="score-layout"><div class="crit-list">' + CRITERIA.map(k => {
+      const v = Number(c.scores[k.key]) || 0;
+      return '<div class="crit"><div><div class="crit-label">' + esc(k.label) + '</div><div class="crit-help">' + esc(k.help) + '</div></div>' +
+        '<div class="score-btns" role="group" aria-label="' + esc(k.label) + '">' + [1,2,3,4,5].map(n => '<button type="button" class="' + (n === v ? 'on' : n <= v ? 'fill' : '') + '" data-act="score" data-key="' + k.key + '" data-val="' + n + '" aria-pressed="' + (n === v) + '">' + n + '</button>').join('') + '</div></div>';
+    }).join('') + '</div>' +
+    '<aside class="score-total ' + (info.complete ? info.cls : '') + '">' +
+    (info.complete
+      ? '<div class="total-num">' + info.total + '<span>/25</span></div><div class="total-label">' + esc(info.label) + '</div><p>' + (info.total >= 20 ? 'A strong pick. Go deep on this one.' : info.total >= 15 ? 'Good to go. Send a short, personal message today.' : 'Below 15. This client is risky. Look for a better one.') + '</p>'
+      : '<div class="total-num muted">' + info.total + '<span>/25 so far</span></div><div class="total-label">Rate all 5 points</div><p>' + info.rated + ' of 5 points rated.</p>') + '</aside></div>';
+}
+function tabResearch(c){
+  return '<div class="panel intro-panel"><h2>Before you contact them — 15 minutes of research</h2><p>Never send a message that could go to any business. Look at the client first. Write down these answers.</p></div>' +
+    '<div class="panel">' +
+    ta('1. What do they sell, and to whom?', 'research.sells', c.research.sells, 'e.g. Cakes, pastries and coffee to students and families in the neighbourhood.') +
+    ta('2. How do they take orders or bookings today?', 'research.orders', c.research.orders, 'Phone, WhatsApp, DM, walk-in?', 'Write what you actually see.') +
+    ta('3. What is missing?', 'research.missing', c.research.missing, 'No website, slow replies, no menu online, no feedback collection', 'This text fills the first-message template.') +
+    ta('4. What do their customers say?', 'research.said', c.research.said, 'Read their Google reviews and Instagram comments.', 'The complaints are your problem statement.') +
+    ta('5. One thing that proves you really looked', 'research.detail', c.research.detail, 'A detail from their shop or a nice review', 'Example: "I saw your Google reviews mention long wait times on weekends."') +
+    '</div>';
+}
+function tabOutreach(c){
+  const t = templates(c, state.team);
+  return '<div class="panel intro-panel"><h2>Your first message</h2><p>Keep it short. Make it about them, not about you. <strong>3 to 5 lines of text or about 30 seconds of speech.</strong> Say who you are, why you are here, and one clear ask. Ask for 15 minutes, not for their money. Mention the hackathon openly — people like helping a student or a young team.</p></div>' +
+    templateCard('WhatsApp or Instagram DM', t.dm, 'dm', 'Best for shops active on Instagram or WhatsApp.') +
+    templateCard('Email', t.email, 'email', 'Send only after 15 minutes of research.') +
+    templateCard('Walk-in script (the fastest way)', t.walkin, 'walkin', 'Go at a quiet hour. Ask for the owner by name. Two questions only. Keep it natural and friendly.') +
+    '<div class="panel intro-panel"><h3>Filled from</h3><p>Your name and city (Playbook → Team details), “Where we found them”, “What is missing” and “Our solution”. Change those to personalise the text. Read it once before you send it.</p></div>';
+}
+function tabTalk(c){
+  return '<div class="panel intro-panel"><h2>What to ask in the first conversation</h2><p>Your goal is to learn their pain and get a real yes. Ask open questions and listen. <strong>Write down their exact words</strong> — their words are gold for your demo and your pitch.</p></div>' +
+    '<div class="panel">' + TALK_QUESTIONS.map((q,i) => ta((i + 1) + '. ' + q, 'talk.q.' + i, c.talk.q[i], 'Their exact words...')).join('') + '</div>' +
+    '<div class="panel signs"><div class="sign good"><h3>Good sign</h3><p>The client says yes to a free demo and gives you real details like prices, photos, or a screenshot of their chat inbox.</p></div>' +
+    '<div class="sign bad"><h3>Bad sign</h3><p>The client says "send me an idea". Ask for one 10-minute call. If there is still no, move on.</p></div>' +
+    '<label class="check-item inline-check' + (c.talk.badSign ? ' on' : '') + '"><input type="checkbox" data-check="talk.badSign"' + (c.talk.badSign ? ' checked' : '') + '><span>The client said "send me an idea" — ask for a 10-minute call</span></label></div>';
+}
+function tabProblem(c){
+  return '<div class="panel intro-panel"><h2>Pick one problem to fix</h2><p>After the talk, you will have many problems. Pick one. The best one <strong>makes them more money, saves real time, or gets them more customers</strong>. It can be built and shown in the hackathon time. It does not need the client to change everything at once. It is easy to show in a 1 minute demo.</p></div>' +
+    '<div class="panel"><h3>The problem and our fix</h3>' +
+    ta('The problem, in one line', 'problem.title', c.problem.title, 'e.g. Customers message the café all day for menu prices, and orders get lost in DMs.') +
+    ta('Our solution — what we will build', 'problem.solution', c.problem.solution, 'e.g. AI menu and order bot on WhatsApp, with a simple order page', 'Used in the first-message template and in the pitch.') +
+    inp('Which job does it do?', 'problem.why', c.problem.why, 'e.g. Saves time and takes more orders') + '</div>' +
+    '<div class="panel"><h3>Make their money visible</h3><p class="lede">Show the business what changes, in rupees or hours. A simple estimate is fine. Make it realistic and explain how you got it.</p>' +
+    '<div class="grid2">' +
+    inp('Hours saved per week', 'problem.hours', c.problem.hours || '', '2', { type:'number', num:true, attrs:'min="0" step="0.5"' }) +
+    inp('Their cost per hour (₹)', 'problem.rate', c.problem.rate || '', '150', { type:'number', num:true, attrs:'min="0" step="10"' }) +
+    inp('Extra orders per month', 'problem.orders', c.problem.orders || '', '20', { type:'number', num:true, attrs:'min="0" step="1"' }) +
+    inp('Average order value (₹)', 'problem.orderValue', c.problem.orderValue || '', '450', { type:'number', num:true, attrs:'min="0" step="10"' }) + '</div>' +
+    '<div class="value-result" data-live="value">' + valueHtml(valueInfo(c)) + '</div>' +
+    ta('How we got the number', 'problem.how', c.problem.how, 'e.g. Owner answers about 30 menu messages a day (about 2 hours). 20 extra cake orders a month at ₹450 each on weekends.') + '</div>';
+}
+function tabDemo(c){
+  const total = DEMO_CHECKS.length, done = DEMO_CHECKS.filter((_,i) => c.demo.checks[i]).length;
+  return '<div class="panel intro-panel"><h2>Impress the client at the demo</h2><p>The demo is the moment. <strong>Do not show code. Show their shop.</strong> Start with their name and their problem, in the exact words they said. Show it on a phone screen, with their real photos, menu and prices. Show one number, and say how you got it. End with an easy next step.</p></div>' +
+    '<div class="panel">' + inp('Demo link', 'demo.link', c.demo.link, 'https://...', { hint:'Send this link on WhatsApp the same day. It should open in under 3 seconds, with no login.' }) + '</div>' +
+    '<div class="panel"><div class="panel-head-row"><h3>Demo polish checklist</h3><span class="chip ' + (done === total ? 'good' : 'indigo') + '">' + done + '/' + total + ' done</span></div>' +
+    '<div class="check-list flat">' + DEMO_CHECKS.map((item,i) => '<label class="check-item' + (c.demo.checks[i] ? ' on' : '') + '"><input type="checkbox" data-check="demo.checks.' + i + '"' + (c.demo.checks[i] ? ' checked' : '') + '><span>' + esc(item) + '</span></label>').join('') + '</div></div>';
+}
+function tabProof(c){
+  return '<div class="panel intro-panel"><h2>Follow up and keep them</h2><p>Send the demo link on WhatsApp the same day. Send one short message after 2 days: <strong>"Hi, did you get a chance to try it? I can make any change you want."</strong> Thank them in writing. Ask for a short quote about the value — a quote from the client is strong proof for the judges. Ask for one number the client can share, like weekly orders or hours saved.</p></div>' +
+    '<div class="panel">' +
+    ta('Client quote', 'proof.quote', c.proof.quote, 'e.g. If this answers menu questions at night, it saves me two hours every day.') +
+    inp('One number the client can share', 'proof.number', c.proof.number, 'e.g. 2 hours a day saved, 30 orders a week') +
+    inp('Next follow-up date', 'proof.followUp', c.proof.followUp, '', { type:'date' }) + '</div>' +
+    '<div class="panel"><h3>Follow-up steps</h3><div class="check-list flat">' +
+    '<label class="check-item' + (c.proof.sentLink ? ' on' : '') + '"><input type="checkbox" data-check="proof.sentLink"' + (c.proof.sentLink ? ' checked' : '') + '><span>Sent the demo link on WhatsApp the same day</span></label>' +
+    '<label class="check-item' + (c.proof.sent2Day ? ' on' : '') + '"><input type="checkbox" data-check="proof.sent2Day"' + (c.proof.sent2Day ? ' checked' : '') + '><span>Sent the short message after 2 days</span></label>' +
+    '<label class="check-item' + (c.proof.askedQuote ? ' on' : '') + '"><input type="checkbox" data-check="proof.askedQuote"' + (c.proof.askedQuote ? ' checked' : '') + '><span>Asked for a short quote and one number</span></label></div></div>';
+}
+function tabChecklist(c){
+  const done = checklistDone(c);
+  return '<div class="panel intro-panel"><h2>Quick checklist</h2><p>Work down the list for this client. <strong>' + done + ' of ' + CHECKLIST.length + ' done.</strong> A client who trusts you gives you real data, real feedback and a strong story for the judges.</p></div>' +
+    '<div class="check-list">' + CHECKLIST.map((item,i) => '<label class="check-item' + (c.checklist[i] ? ' on' : '') + '"><input type="checkbox" data-check="checklist.' + i + '"' + (c.checklist[i] ? ' checked' : '') + '><span>' + esc(item) + '</span></label>').join('') + '</div>';
+}
+function tabPitch(c){
+  return '<div class="panel intro-panel"><h2>The pitch for the judges</h2><p>Judges care about value, not technology. Tell the story in this order. <strong>Always say how you found and worked with a real client</strong> — this is the main thing that separates you from teams that only built a demo.</p></div>' +
+    '<div class="panel"><h3>Fill the last pieces</h3><p class="lede">Parts 1–4 come from your other tabs. Part 3 uses “Our solution” from Problem & value.</p>' +
+    ta('5. The business — how the client pays for it, and how it grows to other shops', 'pitch.business', c.pitch.business, 'e.g. The café pays ₹999 a month after the free trial. The same bot can be sold to other cafés and bakeries in the city.') +
+    ta('6. The next step — what we build next', 'pitch.nextStep', c.pitch.nextStep, 'e.g. Turn on the bot with the real menu and prices this week.') +
+    inp('What we need', 'pitch.needs', c.pitch.needs, 'e.g. Owner photos, the full menu and a WhatsApp number') + '</div>' +
+    '<div class="pitch-preview"><div class="pitch-actions"><span class="pitch-meter" id="pitchMeter">' + esc(pitchMeter(c)) + '</span><button type="button" class="btn ghost sm" data-act="copy-pitch">Copy pitch</button><button type="button" class="btn primary sm" data-act="print-pitch">Print / Save as PDF</button></div><div id="pitchStory">' + pitchStoryHtml(c) + '</div></div>';
+}
+/* ---------- daily log ---------- */
+function resetLogPhoto(){ ui.logPhoto = ''; ui.logPhotoBusy = false; ui.logPhotoSeq++; }
+function logPhotoPreviewHtml(){
+  if (!ui.logPhoto) return '<span class="muted">No photo yet. A photo is optional.</span>';
+  return '<img src="' + esc(ui.logPhoto) + '" alt="Photo preview"><button type="button" class="btn ghost sm" data-act="log-photo-remove">Remove photo</button>';
+}
+function logStatusChip(status){
+  const cls = status === 'Done' ? 'good' : status === 'In progress' ? 'indigo' : status === 'Blocked' ? 'bad' : '';
+  return '<span class="chip ' + cls + '">' + esc(status) + '</span>';
+}
+function logCardHtml(l){
+  const isToday = l.date === todayStr();
+  return '<article class="log-card">' +
+    (l.photo ? '<button type="button" class="log-photo-btn" data-act="log-photo-open" data-id="' + l.id + '" title="Open photo" aria-label="Open photo for ' + esc(l.task) + '"><img src="' + esc(l.photo) + '" alt="Photo for ' + esc(l.task) + '"></button>' : '') +
+    '<div class="log-meta"><span class="chip' + (isToday ? ' indigo' : '') + '">' + (isToday ? 'Today · ' : '') + esc(l.date) + '</span>' + logStatusChip(l.status) + '</div>' +
+    '<div class="log-task">' + esc(l.task) + '</div>' +
+    (l.location ? '<div class="log-meta">Place: ' + esc(l.location) + '</div>' : '') +
+    (l.note ? '<p class="log-note">' + esc(l.note) + '</p>' : '') +
+    '<div class="log-card-foot"><label class="inline-select"><span>Status</span><select data-log-status="' + l.id + '" aria-label="Status for ' + esc(l.task) + '">' + options(LOG_STATUSES, l.status) + '</select></label>' +
+    '<button type="button" class="btn danger sm" data-act="log-delete" data-id="' + l.id + '">Delete</button></div></article>';
+}
+function logView(){
+  const logs = state.logs.slice().sort((a,b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+  const done = logs.filter(l => l.status === 'Done').length;
+  const days = new Set(logs.map(l => l.date)).size;
+  let html = '<div class="wrap"><div class="page-head"><div><div class="eyebrow">Daily log</div><h1>What did you do today?</h1>' +
+    '<p class="lede">Add the task for the day, the place you visited and a photo. Then mark how the task is going. Each day builds your story for the judges.</p>' +
+    (logs.length ? '<div class="head-chips"><span class="chip">' + days + ' day' + (days === 1 ? '' : 's') + ' logged</span><span class="chip good">' + done + ' task' + (done === 1 ? '' : 's') + ' done</span></div>' : '') +
+    '</div></div>';
+  html += '<form class="panel" id="logForm" autocomplete="off"><h2>Add a daily log</h2><p class="lede">The date is today by default. Change it to log an earlier day.</p>' +
+    '<div class="grid2"><label class="field"><span class="field-label">Date</span><input type="date" name="date" value="' + todayStr() + '"></label>' +
+    '<label class="field"><span class="field-label">Place you visited</span><input type="text" name="location" placeholder="e.g. Chai & Cake Café, Ameerpet"></label></div>' +
+    '<label class="field"><span class="field-label">Task for the day *</span><input type="text" name="task" required placeholder="e.g. Showed the menu demo to the café owner"></label>' +
+    '<div class="grid2"><label class="field"><span class="field-label">How is the task going?</span><select name="status">' + options(LOG_STATUSES, 'In progress') + '</select></label>' +
+    '<label class="field"><span class="field-label">Photo of the task or place</span><input type="file" id="logPhoto" accept="image/*"><span class="field-hint">JPG, PNG or WebP. The photo is made smaller and saved in this browser only.</span></label></div>' +
+    '<div id="logPhotoPreview" class="log-photo-preview">' + logPhotoPreviewHtml() + '</div>' +
+    '<label class="field"><span class="field-label">Notes</span><textarea name="note" placeholder="What happened? What did the client say? What is the next step?"></textarea></label>' +
+    '<div class="btn-row"><button type="submit" class="btn primary">Save log</button></div></form>';
+  html += '<div class="panel-head-row"><h2>Past logs</h2></div>';
+  html += logs.length ? '<div class="log-list">' + logs.map(logCardHtml).join('') + '</div>'
+    : '<div class="empty"><h2>No logs yet</h2><p>Add your first log above: today\'s task, the place you visited and a photo. Small steps every day make a strong pitch.</p></div>';
+  const full = ui.photoView ? state.logs.find(l => l.id === ui.photoView) : null;
+  if (full && full.photo) html += '<div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true" aria-label="Log photo"><img class="log-photo-full" src="' + esc(full.photo) + '" alt="Photo for ' + esc(full.task) + '"><div class="modal-actions"><button type="button" class="btn primary" data-act="log-photo-close">Close</button></div></div></div>';
+  return html + '</div>';
+}
+function readPhoto(file){
+  return new Promise((resolve, reject) => {
+    if (!file || !/^image\//.test(file.type)){ reject(new Error('type')); return; }
+    if (file.size > 15 * 1024 * 1024){ reject(new Error('size')); return; }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('read'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const max = 900;
+          const scale = Math.min(1, max / Math.max(img.width || 1, img.height || 1));
+          const w = Math.max(1, Math.round((img.width || 1) * scale)), h = Math.max(1, Math.round((img.height || 1) * scale));
+          const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          cv.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(cv.toDataURL('image/jpeg', 0.72));
+        } catch(err){ reject(err); }
+      };
+      img.onerror = () => reject(new Error('image'));
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ---------- guide chat ---------- */
+function nextStepsText(){
+  const c = state.clients.find(x => x.chosen);
+  const steps = [];
+  const scored = state.clients.filter(x => scoreInfo(x).complete);
+  if (!state.clients.length){
+    steps.push('Add 3 to 5 shops you can reach this week. Go to Clients → + Add client.');
+  } else if (!scored.length){
+    steps.push('Open a client and score the 5 points from 1 to 5. Under 15 out of 25 is risky.');
+  } else if (!c){
+    const best = scored.slice().sort((a,b) => scoreInfo(b).total - scoreInfo(a).total)[0];
+    steps.push('Pick your top client: ' + (best.name || 'unnamed client') + ' (' + scoreInfo(best).total + '/25). Open it and click "Pick this client".');
+  }
+  if (c){
+    const nextIdx = CHECKLIST.findIndex((_,i) => !c.checklist[i]);
+    if (nextIdx >= 0) steps.push('For ' + (c.name || 'your pick') + ', do the next checklist item: "' + CHECKLIST[nextIdx] + '".');
+    if (c.proof.followUp && c.proof.followUp <= todayStr() && c.status !== 'Won' && c.status !== 'Dropped') steps.push('Follow up with ' + (c.name || 'your client') + ' today. The date you set has come.');
+    if (c.status === 'Talked' && !c.demo.link) steps.push('Build a small demo with real photos and prices, then show it on a phone.');
+    if (scoreInfo(c).complete && c.checklist[8] && c.demo.link && c.status !== 'Won') steps.push('Practise the pitch out loud. Open the Pitch tab and check the word meter.');
+  }
+  if (!state.logs.some(l => l.date === todayStr())) steps.push('Add today\'s Daily log: date, task, place, photo and status.');
+  if (!steps.length) steps.push('Your board looks up to date. Read the pitch out loud once, then send one follow-up message.');
+  return 'Here is your next step list:\n' + steps.slice(0,5).map((s,i) => (i + 1) + '. ' + s).join('\n');
+}
+function guideReply(q){
+  const low = String(q || '').trim().toLowerCase();
+  if (!low) return 'Type a question, or tap one of the questions below.';
+  const strongNext = /(what should i do|what now|what next|what's next|next step|progress|to ?do|stuck|plan for today|what do i do)/;
+  const weakStart = /(where (do|should) i start|how (do|should) i (start|begin)|get started|first thing)/;
+  let best = null, bestScore = 0;
+  GUIDE_KB.forEach(item => {
+    let sc = 0;
+    item.keys.forEach(k => { if (low.includes(k)) sc += k.includes(' ') ? 2 : 1; });
+    if (sc > bestScore){ best = item; bestScore = sc; }
+  });
+  if ((strongNext.test(low) && bestScore < 2) || (bestScore === 0 && weakStart.test(low))) return nextStepsText();
+  if (best) return best.text;
+  return 'I did not get that one. Tap a question below, or ask about finding a client, scoring, the first message, the talk, value, the demo, follow-up, the pitch, or your daily log.';
+}
+function sendChat(text){
+  const msg = String(text || '').trim();
+  if (!msg) return;
+  state.chat.push({ from:'user', text: msg.slice(0, 1000), at: Date.now() });
+  state.chat.push({ from:'bot', text: guideReply(msg), at: Date.now() });
+  if (state.chat.length > 40) state.chat = state.chat.slice(-40);
+  save();
+  render(); scrollChat(); const input = $('#chatInput'); if (input) input.focus();
+}
+function scrollChat(){ const lg = $('#chatLog'); if (lg) lg.scrollTop = lg.scrollHeight; }
+function chatHtml(){
+  let html = '<div class="chat-msg bot">Hi ' + esc(state.team.name || 'there') + '! I am your hackathon guide. Ask me about finding a client, the first message, the talk, value, the demo, follow-up, the pitch, or your daily log.\n\nTap a question below or type your own.</div>';
+  state.chat.forEach(m => { html += '<div class="chat-msg ' + (m.from === 'user' ? 'user' : 'bot') + '">' + esc(m.text) + '</div>'; });
+  return html;
+}
+function guideView(){
+  return '<div class="wrap"><div class="page-head"><div><div class="eyebrow">Guide</div><h1>Ask your hackathon guide</h1>' +
+    '<p class="lede">This helper answers from the playbook and checks your board. It works offline in this browser. It is not a live AI chat, so it gives the same clear steps every time.</p></div>' +
+    (state.chat.length ? '<button type="button" class="btn ghost" data-act="chat-clear">Clear chat</button>' : '') + '</div>' +
+    '<div class="panel chat-panel"><div class="chat-log" id="chatLog" aria-live="polite">' + chatHtml() + '</div>' +
+    '<div class="chat-chips">' + GUIDE_CHIPS.map(q => '<button type="button" class="chat-chip" data-act="chat-chip" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div>' +
+    '<form class="chat-form" id="chatForm" autocomplete="off"><input type="text" id="chatInput" placeholder="Type your doubt here…" aria-label="Ask the guide"><button type="submit" class="btn primary">Send</button></form></div></div>';
+}
+
+/* ---------- playbook tab ---------- */
+function playbookView(){
+  const tp = state.team;
+  const team = '<div class="panel"><h2>Team details</h2><p class="lede">These fill the message templates and the pitch. Change them to your own name and city.</p>' +
+    '<div class="grid3">' +
+    '<label class="field"><span class="field-label">Your name</span><input type="text" data-team="name" value="' + esc(tp.name) + '" placeholder="Sriram"></label>' +
+    '<label class="field"><span class="field-label">City</span><input type="text" data-team="city" value="' + esc(tp.city) + '" placeholder="Hyderabad"></label>' +
+    '<label class="field"><span class="field-label">Team name</span><input type="text" data-team="team" value="' + esc(tp.team) + '" placeholder="Brave It team"></label>' +
+    '</div></div>';
+  const data = '<div class="panel"><h2>Team data</h2><p class="lede">Data stays in this browser. Export it to a file and send it to your team, or import their file here.</p>' +
+    '<div class="btn-row"><button type="button" class="btn soft" data-act="export">Export JSON</button>' +
+    '<button type="button" class="btn ghost" data-act="export-csv">Export CSV</button>' +
+    '<button type="button" class="btn ghost" data-act="import">Import JSON</button>' +
+    '<button type="button" class="btn ghost" data-act="sample">Load sample client</button>' +
+    '<button type="button" class="btn danger" data-act="reset">Reset all data</button></div></div>';
+  const ideaRows = [
+    ['Café or restaurant', 'Repeat questions about the menu, timing and price', 'AI menu and order bot on WhatsApp web, with a simple order page'],
+    ['Boutique or online seller', 'Slow replies and lost orders in DMs', 'AI shop assistant that answers and takes orders'],
+    ['Salon or clinic', 'No-shows and manual booking on the phone', 'Booking page with AI reminders'],
+    ['Local shop', 'No online proof of trust', 'Simple website with AI written product pages and reviews'],
+    ['Tutor or coaching', 'Chasing fees and answering the same questions daily', 'Simple student portal with an AI doubt bot'],
+    ['Any shop', 'Customers complain about waiting or service', 'Feedback page with AI summaries of what customers say']
+  ];
+  return '<div class="wrap"><div class="page-head"><div><div class="eyebrow">Playbook</div><h1>The client playbook, made ready to use</h1>' +
+    '<p class="lede">You are judged on two things: the problem you solve and how well you solve it for a real client. A client who trusts you gives you real data, real feedback and a strong story for the judges. <strong>Pick one client and go deep.</strong></p></div></div>' +
+    '<div class="pb-grid"><div class="pb-stack">' +
+    '<div class="panel"><h2>Who is the right client?</h2><p>Do not chase the biggest or the most famous. Chase a client who has a real problem, can answer your questions and can say yes quickly. Score each point from 1 to 5. Anything under 15 out of 25 is risky.</p>' +
+    '<ul class="bullets">' + CRITERIA.map(k => '<li><strong>' + esc(k.label) + '</strong> — ' + esc(k.help) + '</li>').join('') + '</ul></div>' +
+    '<div class="panel"><h2>Best client types</h2><ul class="bullets">' +
+    '<li><strong>Local shops:</strong> cafés, bakeries, gyms, salons, boutiques, kirana stores with a phone number online.</li>' +
+    '<li><strong>Small service businesses:</strong> tutors, plumbers, photographers, event planners, travel agents.</li>' +
+    '<li><strong>Small online sellers:</strong> people on Instagram or WhatsApp selling products, who have no website.</li>' +
+    '<li><strong>New or struggling shops:</strong> active Instagram page, no booking or payment system.</li></ul></div>' +
+    '<div class="panel"><h2>Avoid these at first</h2><ul class="bullets">' +
+    '<li>Big companies with many managers. A yes takes weeks.</li><li>Clients with a free website that already works and no pain.</li>' +
+    '<li>Clients who say “send me the idea” and stop replying.</li><li>Anyone who is hard to reach by phone.</li></ul></div>' +
+    '<div class="panel"><h2>Where to find clients</h2><ul class="bullets">' +
+    '<li>Your own street and neighbourhood. Walk into shops. This is the fastest path.</li>' +
+    '<li>Friends and family who own a business.</li>' +
+    '<li>Instagram: search local shop hashtags like #hyderabadcafe or #hyderabadcakes. Look for active pages with no link in bio.</li>' +
+    '<li>Google Maps: small shops with good reviews but no website. That missing website is your opening.</li>' +
+    '<li>WhatsApp groups and local business groups.</li><li>College and startup events.</li></ul></div>' +
+    team + data + '</div><div class="pb-stack">' +
+    '<div class="panel"><h2>Winning ideas</h2><table class="pb-table"><thead><tr><th>Client type</th><th>Problem</th><th>AI powered fix</th></tr></thead><tbody>' +
+    ideaRows.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>').join('') + '</tbody></table></div>' +
+    '<div class="panel"><h2>What the judges want to see</h2><ul class="bullets">' +
+    '<li><strong>The client:</strong> who they are, what they sell, how we found them.</li>' +
+    '<li><strong>The problem:</strong> in the client\'s own words, with the cost in time or money.</li>' +
+    '<li><strong>The solution:</strong> a live demo on a phone in under a minute.</li>' +
+    '<li><strong>The proof:</strong> the client\'s feedback, a quote, or a number.</li>' +
+    '<li><strong>The business:</strong> how the client pays for it, how it grows to other shops.</li>' +
+    '<li><strong>The next step:</strong> what you will build next and what you need.</li></ul></div>' +
+    '<div class="panel"><h2>Follow up and keep them</h2><ul class="bullets">' +
+    '<li>Send the demo link on WhatsApp the same day.</li>' +
+    '<li>Send one short message after 2 days: “Hi, did you get a chance to try it? I can make any change you want.”</li>' +
+    '<li>Thank them in writing.</li><li>Ask for a short quote about the value. A quote from the client is strong proof for the judges.</li>' +
+    '<li>Ask for one number the client can share, like weekly orders or hours saved. One number beats a whole page of words.</li></ul></div>' +
+    '</div></div></div>';
+}
+
+/* ---------- sample, export, print ---------- */
+function sampleClient(){
+  const c = blankClient();
+  c.name = 'Chai & Cake Café';
+  c.type = 'Café / restaurant';
+  c.found = 'Google Maps and Instagram';
+  c.contact = 'Ravi';
+  c.owner = 'Sriram';
+  c.status = 'Demo built';
+  c.chosen = true;
+  c.scores = { problem:5, fast:5, reach:4, talk:4, small:5 };
+  c.research = {
+    sells:'Cakes, pastries, filter coffee and snacks to students and families in the neighbourhood.',
+    orders:'Customers call the shop or send an Instagram DM to order. Regulars walk in.',
+    missing:'No online menu or prices, and no booking page. Customers send the same price questions by DM many times a day.',
+    said:'Reviews praise the cakes but mention long weekend waits and say prices are not clear online.',
+    detail:'A 5-star review says the chocolate truffle cake is the best in the area.'
+  };
+  c.talk.q = [
+    'Customers find us on Google Maps and Instagram. They call the shop or send a DM to order. Regulars just walk in.',
+    'I reply to each DM myself. "What is the price of the truffle cake?" is the same question many times a day.',
+    'Answering menu and price messages on Instagram takes most of my morning.',
+    'More cake orders for weekends, and repeat customers.',
+    'About 2 hours every day on messages. I lose some orders when I reply late at night.',
+    'I would get my mornings back, and I would take more weekend cake orders.',
+    'Yes, show me a demo in 2 days. Use our real menu and photos.'
+  ];
+  c.problem = {
+    title:'Customers message the café all day for menu prices, and orders get lost in DMs.',
+    solution:'AI menu and order bot on WhatsApp, with a simple order page.',
+    why:'Saves time and takes more orders',
+    hours:2, rate:150, orders:20, orderValue:450,
+    how:'The owner answers about 30 menu messages a day (about 2 hours). About 20 extra cake orders a month at ₹450 each on weekends.'
+  };
+  c.demo.link = 'https://chai-and-cake-demo.example';
+  [0,1,2,3,4,5,7,9,10,11].forEach(i => { c.demo.checks[i] = true; });
+  c.proof.quote = 'If this answers menu questions at night, it saves me two hours every day.';
+  c.proof.number = '2 hours a day saved on menu replies (owner\'s estimate).';
+  c.proof.sentLink = true;
+  c.proof.followUp = dateStr(Date.now() + 2 * 86400000);
+  c.pitch = {
+    business:'The café pays ₹999 a month after a free trial. The same bot can be sold to other cafés and bakeries in the city.',
+    nextStep:'Turn on the bot with the real menu and prices this week, and add weekend cake pre-orders.',
+    needs:'Owner photos, the full menu and a WhatsApp number.'
+  };
+  [0,1,2,3,4,5].forEach(i => { c.checklist[i] = true; });
+  return c;
+}
+function exportData(){
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'pitch-board-' + todayStr() + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  toast('Data exported');
+}
+function csvCell(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+function exportCsv(){
+  if (!state.clients.length){ toast('No clients to export yet'); return; }
+  const rows = [['Name','Type','Status','Score /25','Our pick','Contact','Team member','Found via','Follow-up','Problem','Solution','Quote','Number','Checklist done','Demo link']];
+  state.clients.forEach(c => {
+    const s = scoreInfo(c);
+    rows.push([c.name, c.type, c.status, s.complete ? s.total : '', c.chosen ? 'Yes' : '', c.contact, c.owner, c.found, c.proof.followUp, c.problem.title, c.problem.solution, c.proof.quote, c.proof.number, checklistDone(c) + '/' + CHECKLIST.length, c.demo.link]);
+  });
+  const csv = '\ufeff' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+  const blob = new Blob([csv], { type:'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'pitch-board-clients-' + todayStr() + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  toast('Client list exported as CSV');
+}
+function printPitch(){
+  const c = currentClient(); if (!c) return;
+  const parts = pitchParts(c, state.team);
+  $('#printArea').innerHTML = '<div class="print-doc"><div class="print-eyebrow">Brave It Hackathon · client pitch</div><h1>' + esc(c.name || 'Client pitch') + '</h1>' +
+    '<div class="print-sub">' + esc(c.type) + (c.found ? ' · found via ' + esc(c.found) : '') + '</div>' +
+    parts.map(p => '<section><h2>' + esc(p.title) + '</h2>' + p.body.split('\n').map(l => '<p>' + esc(l) + '</p>').join('') + '</section>').join('') + '</div>';
+  window.print();
+}
+/* ---------- render ---------- */
+function render(){
+  const app = document.getElementById('app');
+  let body;
+  if (ui.view.type === 'client') body = clientView();
+  else if (ui.view.type === 'playbook') body = playbookView();
+  else if (ui.view.type === 'logs') body = logView();
+  else if (ui.view.type === 'guide') body = guideView();
+  else body = pipelineView();
+  app.innerHTML = topbar() + body;
+}
+function togglePick(id){
+  const c = state.clients.find(x => x.id === id); if (!c) return;
+  if (c.chosen){ c.chosen = false; save(); render(); toast('Pick removed'); return; }
+  const other = state.clients.find(x => x.chosen && x.id !== id);
+  if (other && !confirm('Switch our pick to ' + (c.name || 'this client') + '? Pick one client and go deep.')) return;
+  state.clients.forEach(x => { x.chosen = x.id === id; });
+  save(); render(); toast('Picked ' + (c.name || 'this client'));
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el){
+    if (e.target.classList && e.target.classList.contains('modal-backdrop')){
+      if (ui.addOpen || ui.photoView){ ui.addOpen = false; ui.photoView = ''; render(); }
+    }
+    return;
+  }
+  const act = el.dataset.act;
+  const c = currentClient();
+  if (act === 'nav'){
+    ui.view = { type: el.dataset.view }; ui.addOpen = false; ui.filter = 'All'; ui.search = ''; resetLogPhoto(); ui.photoView = '';
+    render(); window.scrollTo(0, 0);
+    if (ui.view.type === 'guide'){ scrollChat(); const input = $('#chatInput'); if (input) input.focus(); }
+  } else if (act === 'filter'){
+    ui.filter = el.dataset.status; render();
+  } else if (act === 'add-open'){
+    ui.addOpen = true; render();
+    const f = $('#addForm input[name=name]'); if (f) f.focus();
+  } else if (act === 'add-close'){
+    ui.addOpen = false; render();
+  } else if (act === 'open'){
+    ui.view = { type:'client', id: el.dataset.id }; ui.tab = 'score'; render(); window.scrollTo(0, 0);
+  } else if (act === 'tab'){
+    ui.tab = el.dataset.tab; render();
+  } else if (act === 'pick'){
+    togglePick(el.dataset.id);
+  } else if (act === 'delete'){
+    const target = state.clients.find(x => x.id === el.dataset.id); if (!target) return;
+    if (!confirm('Delete ' + (target.name || 'this client') + ' and all its notes? This cannot be undone.')) return;
+    state.clients = state.clients.filter(x => x.id !== target.id);
+    save(); ui.view = { type:'clients' }; render(); toast('Client deleted');
+  } else if (act === 'score'){
+    if (!c) return;
+    c.scores[el.dataset.key] = Number(el.dataset.val);
+    save(); render();
+  } else if (act === 'copy'){
+    if (!c) return;
+    const ok = await copyText(templateText(el.dataset.tpl, c));
+    toast(ok ? 'Copied — read it once, then send' : 'Copy failed. Select the text and copy it.');
+  } else if (act === 'copy-pitch'){
+    if (!c) return;
+    const ok = await copyText(pitchText(c));
+    toast(ok ? 'Pitch copied' : 'Copy failed. Select the text and copy it.');
+  } else if (act === 'print-pitch'){
+    printPitch();
+  } else if (act === 'log-delete'){
+    const entry = state.logs.find(l => l.id === el.dataset.id); if (!entry) return;
+    if (!confirm('Delete this log entry? This cannot be undone.')) return;
+    state.logs = state.logs.filter(l => l.id !== entry.id);
+    if (ui.photoView === entry.id) ui.photoView = '';
+    save(); render(); toast('Log entry deleted');
+  } else if (act === 'log-photo-open'){
+    ui.photoView = el.dataset.id; render();
+  } else if (act === 'log-photo-close'){
+    ui.photoView = ''; render();
+  } else if (act === 'log-photo-remove'){
+    resetLogPhoto();
+    const fi = $('#logPhoto'); if (fi) fi.value = '';
+    const pv = $('#logPhotoPreview'); if (pv) pv.innerHTML = logPhotoPreviewHtml();
+  } else if (act === 'chat-chip'){
+    sendChat(el.dataset.q);
+  } else if (act === 'chat-clear'){
+    state.chat = []; save(); render(); const input = $('#chatInput'); if (input) input.focus();
+  } else if (act === 'export'){
+    exportData();
+  } else if (act === 'export-csv'){
+    exportCsv();
+  } else if (act === 'import'){
+    const f = $('#importFile'); if (f){ f.value = ''; f.click(); }
+  } else if (act === 'sample'){
+    if (state.clients.length && !confirm('Add the sample client to your board?')) return;
+    const s = sampleClient();
+    if (state.clients.some(x => x.chosen)) s.chosen = false;
+    state.clients.push(s); save(); ui.view = { type:'clients' }; ui.filter = 'All'; render(); window.scrollTo(0, 0);
+    toast('Sample client added — open it to see a filled example');
+  } else if (act === 'reset'){
+    if (!confirm('Delete all clients, daily logs and team details from this browser? Export a backup first if you need one.')) return;
+    state = defaultState(); save(); ui.view = { type:'clients' }; ui.filter = 'All'; ui.search = ''; resetLogPhoto(); ui.photoView = ''; render(); toast('All data cleared');
+  }
+});
+
+document.addEventListener('submit', (e) => {
+  if (e.target.id === 'logForm'){
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const task = String(fd.get('task') || '').trim();
+    if (!task){ toast('Add the task for this day'); return; }
+    if (ui.logPhotoBusy){ toast('Wait for the photo to finish loading, then save.'); return; }
+    state.logs.push(normalizeLog({
+      id: uid(),
+      date: String(fd.get('date') || '') || todayStr(),
+      task,
+      location: String(fd.get('location') || '').trim(),
+      status: String(fd.get('status') || 'Planned'),
+      note: String(fd.get('note') || '').trim(),
+      photo: ui.logPhoto,
+      createdAt: Date.now()
+    }));
+    if (!save()){ state.logs.pop(); return; }
+    resetLogPhoto(); render(); toast('Daily log saved');
+    return;
+  }
+  if (e.target.id === 'chatForm'){
+    e.preventDefault();
+    const input = $('#chatInput');
+    const text = input ? input.value : '';
+    if (input) input.value = '';
+    sendChat(text);
+    return;
+  }
+  if (e.target.id !== 'addForm') return;
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const name = String(fd.get('name') || '').trim();
+  if (!name){ toast('Add a business name'); return; }
+  const c = blankClient({
+    name,
+    type: fd.get('type') || TYPES[0],
+    status: fd.get('status') || 'Lead',
+    found: String(fd.get('found') || '').trim(),
+    contact: String(fd.get('contact') || '').trim(),
+    owner: String(fd.get('owner') || '').trim()
+  });
+  state.clients.push(c); save();
+  ui.addOpen = false; ui.view = { type:'client', id: c.id }; ui.tab = 'score';
+  render(); window.scrollTo(0, 0); toast('Client added — score it from 1 to 5');
+});
+
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (!t || !t.dataset) return;
+  if (t.id === 'boardSearch'){
+    ui.search = t.value;
+    const bl = $('#boardList'); if (bl) bl.innerHTML = boardListHtml(state.clients);
+    return;
+  }
+  if (t.tagName === 'SELECT') return;
+  if (t.dataset.path){
+    const c = currentClient(); if (!c) return;
+    let v = t.value;
+    if (t.dataset.num) v = t.value === '' ? 0 : Math.max(0, Number(t.value) || 0);
+    setPath(c, t.dataset.path, v);
+    save(); refreshLive();
+  } else if (t.dataset.team){
+    state.team[t.dataset.team] = t.value;
+    save();
+  }
+});
+
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (!t || !t.dataset) return;
+  if (t.id === 'logPhoto'){
+    const file = t.files && t.files[0];
+    if (!file) return;
+    const seq = ++ui.logPhotoSeq;
+    ui.logPhotoBusy = true;
+    const pv = $('#logPhotoPreview'); if (pv) pv.innerHTML = '<span class="muted">Making the photo smaller…</span>';
+    readPhoto(file).then(data => {
+      if (seq !== ui.logPhotoSeq) return;
+      ui.logPhotoBusy = false;
+      const p = $('#logPhotoPreview'); if (!p) return;
+      ui.logPhoto = data; p.innerHTML = logPhotoPreviewHtml();
+    }).catch(() => {
+      if (seq !== ui.logPhotoSeq) return;
+      ui.logPhotoBusy = false;
+      const p = $('#logPhotoPreview'); if (p) p.innerHTML = logPhotoPreviewHtml();
+      toast('Could not use that photo. Choose a JPG, PNG or WebP image.');
+      t.value = '';
+    });
+    return;
+  }
+  if (t.dataset.logStatus){
+    const entry = state.logs.find(l => l.id === t.dataset.logStatus); if (!entry) return;
+    entry.status = LOG_STATUSES.includes(t.value) ? t.value : 'Planned';
+    save(); render(); toast('Task status updated');
+    return;
+  }
+  if (t.dataset.check){
+    const c = currentClient(); if (!c) return;
+    setPath(c, t.dataset.check, t.checked); save(); render(); return;
+  }
+  if (t.matches && t.matches('select[data-path]')){
+    const c = currentClient(); if (!c) return;
+    setPath(c, t.dataset.path, t.value); save(); render();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape'){
+    if (ui.addOpen){ ui.addOpen = false; render(); }
+    else if (ui.photoView){ ui.photoView = ''; render(); }
+  }
+});
+
+$('#importFile').addEventListener('change', (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!data || !Array.isArray(data.clients)) throw new Error('bad file');
+      if ((state.clients.length || state.logs.length || state.chat.length) && !confirm('Replace all current clients, daily logs, chat and team details with this file?')) return;
+      state = stateFromData(data);
+      save(); ui.view = { type:'clients' }; ui.filter = 'All'; ui.search = ''; resetLogPhoto(); ui.photoView = ''; render(); toast('Data imported');
+    } catch(err){
+      alert('Could not import that file. Choose a JSON file exported from Pitch Board.');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+render();
+</script>
+</body>
+</html>
